@@ -13,6 +13,7 @@ const NAV = [
   { label: "Gói mua thêm", href: "/addons" },
   { label: "Cert Shop", href: "/cert-shop" },
   { label: "Link rút gọn", href: "/short-links" },
+  { label: "Extension", href: "/extension" },
 ] as const;
 
 export function AppShell({ children }: { children: React.ReactNode }) {
