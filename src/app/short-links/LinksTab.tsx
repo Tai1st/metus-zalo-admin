@@ -15,6 +15,7 @@ import {
   Tr,
 } from "@/components/ui";
 import { fmtTime } from "./shared";
+import { LinkStatsModal } from "./LinkStatsModal";
 
 type ShortLink = {
   id: string;
@@ -36,6 +37,7 @@ const DEFAULT_HOST = "link.metus.vn";
 export function LinksTab() {
   const { data, loading, error, reload } = useApi<ShortLink[]>("/api/short-links/links");
   const [msg, setMsg] = useState("");
+  const [statsCode, setStatsCode] = useState("");
 
   async function remove(l: ShortLink) {
     if (!confirm(`Xóa link ${l.domain || DEFAULT_HOST}/${l.code}? Không thể hoàn tác.`)) return;
@@ -91,7 +93,10 @@ export function LinksTab() {
               </Td>
               <Td>{l.clicks}</Td>
               <Td className="text-xs text-muted">{fmtTime(l.createdAt)}</Td>
-              <Td className="text-right">
+              <Td className="whitespace-nowrap text-right">
+                <Button variant="ghost" size="sm" onClick={() => setStatsCode(l.code)}>
+                  Thống kê
+                </Button>
                 <Button variant="ghost" size="sm" onClick={() => remove(l)}>
                   Xóa
                 </Button>
@@ -104,6 +109,7 @@ export function LinksTab() {
         </tbody>
       </Table>
       <p className="mt-3 text-xs text-muted">Hiển thị tối đa 200 link.</p>
+      {statsCode && <LinkStatsModal code={statsCode} onClose={() => setStatsCode("")} />}
     </Card>
   );
 }
